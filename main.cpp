@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 
 using namespace std;
 
@@ -14,7 +15,36 @@ using namespace std;
  */
 class Solution {
 public:
-    // Implement individual LeetCode solution here.
+    vector<string> results = {};
+
+    vector<string> generateParenthesis(int n)
+    {
+        results.clear();
+        recursiveGenerateParenthesis(n, 0, 0, "");
+        return results;
+    }
+
+    void recursiveGenerateParenthesis(
+        int n,
+        int open,
+        int close,
+        const string& prefix
+    ) {
+        if (prefix.length() == n*2)
+        {
+            results.push_back(prefix);
+            return;
+        }
+
+        if (close < open)
+        {
+            recursiveGenerateParenthesis(n, open, close + 1, prefix + ')');
+        }
+        if (open < n)
+        {
+            recursiveGenerateParenthesis(n, open + 1, close, prefix + '(');
+        }
+    }
 };
 
 int main()
@@ -23,6 +53,11 @@ int main()
     // Add test cases for debugging here.
 
     Solution solution;
+
+    auto s = solution.generateParenthesis(4);
+    for (auto i : s) {
+        cout << i << endl;
+    }
 
     return 0;
 }
