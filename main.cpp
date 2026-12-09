@@ -1,4 +1,6 @@
 #include <iostream>
+#include <stack>
+#include <unordered_map>
 
 using namespace std;
 
@@ -14,7 +16,33 @@ using namespace std;
  */
 class Solution {
 public:
-    // Implement individual LeetCode solution here.
+    bool isValid(string s)
+    {
+        std::unordered_map<char, char> map
+        {
+            {'(',')'},
+            {'{','}'},
+            {'[',']'},
+        };
+        std::stack<char> stack = {};
+
+        for (int i = 0; i < s.length(); ++i)
+        {
+            if (map.find(s[i]) != map.end()) {
+                stack.push(s[i]);
+            }
+            else
+            {
+                if (stack.empty() || map[stack.top()] != s[i])
+                {
+                    return false;
+                }
+                stack.pop();
+            }
+        }
+
+        return stack.empty();
+    }
 };
 
 int main()
@@ -23,6 +51,16 @@ int main()
     // Add test cases for debugging here.
 
     Solution solution;
+    string s;
+
+    s = "{()}";
+    cout << solution.isValid(s) << endl;
+
+    s = "]";
+    cout << solution.isValid(s) << endl;
+
+    s = "{}([)";
+    cout << solution.isValid(s) << endl;
 
     return 0;
 }
