@@ -30,10 +30,11 @@ public:
         while (lists.size() > 1)
         {
             vector<ListNode*> mergedLists;
+            // Reserves only the required space.
+            mergedLists.reserve((lists.size() + 1) / 2);
 
             for (int i = 0; i < lists.size(); i+=2)
             {
-                // Even
                 if (i + 1 < lists.size())
                     mergedLists.push_back(mergeTwoLists(lists[i], lists[i + 1]));
                 else
@@ -60,28 +61,28 @@ private:
      */
     static ListNode* mergeTwoLists(ListNode* l1, ListNode* l2)
     {
-        if (l1 == nullptr && l2 == nullptr) return nullptr;
-        if (l1 == nullptr) return l2;
-        if (l2 == nullptr) return l1;
-
         ListNode dummy(0, l1);
         ListNode* head = &dummy;
 
-        while (l2 != nullptr)
+        // Improved function to link existing nodes instead of creation new ones.
+        while (l2 != nullptr && l1 != nullptr)
         {
-            if (head->next == nullptr) {
-                head->next = l2;
-                break;
+            if (l1->val <= l2->val)
+            {
+                head->next = l1;
+                l1 = l1->next;
             }
-
-            if (l2->val <= head->next->val) {
-                head->next = new ListNode(l2->val, head->next);
+            else
+            {
+                head->next = l2;
                 l2 = l2->next;
             }
-            else {
-                head = head->next;
-            }
+
+            head = head->next;
         }
+
+        // Links remaining list when one is exhausted.
+        head->next = (l1 != nullptr) ? l1 : l2;
 
         return dummy.next;
     }
